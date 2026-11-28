@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · VitalTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="logo">VitalTrack</div>
+      <nav class="nav" id="nav" aria-label="Main">
+        <button data-view="overview" class="active">Dashboard</button>
+        <button data-view="workouts">Workouts</button>
+        <button data-view="meals">Meals</button>
+        <button data-view="body">Body</button>
+        <button data-view="profile">Profile</button>
+      </nav>
+      <div class="side-user">
+        <div class="avatar" id="avatar">?</div>
+        <div class="who">
+          <strong id="userName">User</strong>
+          <span id="userEmail"></span>
+        </div>
+        <button class="link-btn" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- OVERVIEW -->
+      <section class="view" id="view-overview">
+        <header class="page-head">
+          <div>
+            <h1 id="greeting">Hello</h1>
+            <p class="sub" id="todayLabel"></p>
+          </div>
+          <div class="streak" id="streak">0 day streak</div>
+        </header>
+
+        <div class="goal-grid" id="goalGrid"></div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2>Log today</h2>
+            <p class="hint">Steps, water and food are added to today's total. Sleep and weight replace the current value. Leave a field empty to skip it.</p>
+            <form id="logForm" class="log-form" novalidate>
+              <label>Steps<input type="number" id="fSteps" min="0" max="200000" placeholder="e.g. 3000"></label>
+              <label>Water (ml)<input type="number" id="fWater" min="0" max="10000" placeholder="e.g. 250"></label>
+              <label>Food (kcal)<input type="number" id="fCalories" min="0" max="10000" placeholder="e.g. 600"></label>
+              <label>Sleep (hours)<input type="number" id="fSleep" min="0" max="24" step="0.1" placeholder="e.g. 7.5"></label>
+              <label>Weight (kg)<input type="number" id="fWeight" min="20" max="400" step="0.1" placeholder="e.g. 72.4"></label>
+              <label>Mood
+                <select id="fMood">
+                  <option value="">Skip</option>
+                  <option value="1">1 · Awful</option><option value="2">2 · Low</option>
+                  <option value="3">3 · Okay</option><option value="4">4 · Good</option>
+                  <option value="5">5 · Great</option>
+                </select>
+              </label>
+              <label>Resting heart rate (bpm)<input type="number" id="fHr" min="30" max="220" placeholder="e.g. 66"></label>
+              <button class="btn primary" type="submit">Save log</button>
+            </form>
+            <div class="quick">
+              <span>Quick water</span>
+              <button class="chip" data-water="200" type="button">+200 ml</button>
+              <button class="chip" data-water="250" type="button">+250 ml</button>
+              <button class="chip" data-water="500" type="button">+500 ml</button>
+              <button class="chip ghost" id="resetToday" type="button">Reset today</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Last 7 days</h2>
+              <div class="seg" id="metricTabs">
+                <button class="active" data-metric="steps">Steps</button>
+                <button data-metric="water">Water</button>
+                <button data-metric="sleep">Sleep</button>
+                <button data-metric="calories">Food</button>
+                <button data-metric="mood">Mood</button>
+                <button data-metric="hr">Heart rate</button>
+              </div>
+            </div>
+            <div class="chart" id="weekChart"></div>
+            <p class="hint" id="weekSummary"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORKOUTS -->
+      <section class="view" id="view-workouts" hidden>
+        <header class="page-head">
+          <div><h1>Workouts</h1><p class="sub" id="workoutSummary"></p></div>
+        </header>
+        <div class="two-col">
+          <div class="card">
+            <h2>Add workout</h2>
+            <form id="workoutForm" class="log-form" novalidate>
+              <label>Type
+                <select id="wType">
+                  <option>Walking</option><option>Running</option><option>Cycling</option>
+                  <option>Gym</option><option>Yoga</option><option>Swimming</option>
+                  <option>Sports</option><option>Other</option>
+                </select>
+              </label>
+              <label>Date<input type="date" id="wDate" required></label>
+              <label>Duration (min)<input type="number" id="wMinutes" min="1" max="600" placeholder="e.g. 30" required></label>
+              <label>Calories burned<input type="number" id="wCalories" min="0" max="5000" placeholder="optional"></label>
+              <button class="btn primary" type="submit">Add workout</button>
+            </form>
+          </div>
+          <div class="card">
+            <h2>History</h2>
+            <ul class="rows" id="workoutList"></ul>
+            <p class="empty" id="workoutEmpty" hidden>No workouts yet. Add your first one.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEALS -->
+      <section class="view" id="view-meals" hidden>
+        <header class="page-head">
+          <div><h1>Meals</h1><p class="sub" id="mealSummary"></p></div>
+        </header>
+        <div class="two-col">
+          <div class="card">
+            <h2>Add meal</h2>
+            <form id="mealForm" class="log-form" novalidate>
+              <label>Meal
+                <select id="mType">
+                  <option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option>
+                </select>
+              </label>
+              <label>Date<input type="date" id="mDate" required></label>
+              <label>What did you eat?<input type="text" id="mName" maxlength="60" placeholder="e.g. Oats with banana" required></label>
+              <label>Calories (kcal)<input type="number" id="mKcal" min="0" max="5000" placeholder="e.g. 350" required></label>
+              <button class="btn primary" type="submit">Add meal</button>
+            </form>
+            <p class="hint" style="margin-top:14px">Meals count toward that day's food total on the dashboard.</p>
+          </div>
+          <div class="card">
+            <h2 id="mealListTitle">Meals</h2>
+            <ul class="rows" id="mealList"></ul>
+            <p class="empty" id="mealEmpty" hidden>No meals on this date.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BODY -->
+      <section class="view" id="view-body" hidden>
+        <header class="page-head">
+          <div><h1>Body</h1><p class="sub">Weight trend and BMI</p></div>
+        </header>
+        <div class="stat-row" id="bodyStats"></div>
+        <div class="card">
+          <h2>Weight trend</h2>
+          <div class="chart" id="weightChart"></div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="view" id="view-profile" hidden>
+        <header class="page-head">
+          <div><h1>Profile and goals</h1><p class="sub">Your goals drive the progress bars on the dashboard.</p></div>
+        </header>
+        <div class="two-col">
+          <div class="card">
+            <h2>About you</h2>
+            <form id="profileForm" class="log-form" novalidate>
+              <label>Name<input type="text" id="pName" maxlength="60" required></label>
+              <label>Height (cm)<input type="number" id="pHeight" min="80" max="250" placeholder="e.g. 170"></label>
+              <label>Goal weight (kg)<input type="number" id="pGoalWeight" min="20" max="400" step="0.1" placeholder="optional"></label>
+              <h3>Daily goals</h3>
+              <label>Steps<input type="number" id="gSteps" min="1000" max="100000" required></label>
+              <label>Water (ml)<input type="number" id="gWater" min="500" max="10000" required></label>
+              <label>Sleep (hours)<input type="number" id="gSleep" min="3" max="14" step="0.5" required></label>
+              <label>Food (kcal)<input type="number" id="gCalories" min="800" max="8000" required></label>
+              <button class="btn primary" type="submit">Save profile</button>
+            </form>
+          </div>
+          <div class="card">
+            <h2>Account</h2>
+            <p class="hint">Signed in as <strong id="accEmail"></strong>. Your data lives in this browser only.</p>
+            <div class="btn-col">
+              <button class="btn" id="logoutBtn2" type="button">Log out</button>
+              <button class="btn" id="exportBtn" type="button">Download my data (JSON)</button>
+              <button class="btn" data-csv="daily" type="button">Download daily log (CSV)</button>
+              <button class="btn" data-csv="meals" type="button">Download meals (CSV)</button>
+              <button class="btn" data-csv="workouts" type="button">Download workouts (CSV)</button>
+              <button class="btn danger" id="deleteBtn" type="button">Delete account and data</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Security</h2>
+            <form id="pwForm" class="auth-form" novalidate>
+              <label>Current password<input type="password" id="spCurrent" autocomplete="current-password"></label>
+              <label>New password<input type="password" id="spNew" autocomplete="new-password" placeholder="At least 8 characters"></label>
+              <label>Confirm new password<input type="password" id="spConfirm" autocomplete="new-password"></label>
+              <button class="btn primary" type="submit">Change password</button>
+            </form>
+            <hr class="sep">
+            <form id="rcForm" class="auth-form" novalidate>
+              <p class="hint">Make a new recovery code. The old one stops working.</p>
+              <label>Current password<input type="password" id="rcPassword" autocomplete="current-password"></label>
+              <button class="btn" type="submit">Generate new recovery code</button>
+            </form>
+            <div class="recovery-box" id="rcResult" hidden>
+              <code id="rcCode"></code>
+              <button class="chip" id="rcCopy" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="crypto-util.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

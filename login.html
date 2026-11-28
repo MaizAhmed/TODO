@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · VitalTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-wrap">
+    <section class="auth-brand">
+      <div class="logo">VitalTrack</div>
+      <h1>Know your numbers. Keep your streak.</h1>
+      <p>Log steps, water, meals, sleep, mood, heart rate and workouts in under a minute a day, then watch your week add up.</p>
+      <ul>
+        <li>Daily goals with live progress</li>
+        <li>7-day charts and weight trend</li>
+        <li>Meals, BMI, workouts and CSV export</li>
+      </ul>
+    </section>
+
+    <section class="auth-card">
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="tab active" id="tabLogin" role="tab" aria-selected="true" type="button">Log in</button>
+        <button class="tab" id="tabSignup" role="tab" aria-selected="false" type="button">Sign up</button>
+      </div>
+
+      <p class="form-error" id="authError" role="alert" hidden></p>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <label>Email
+          <input type="email" id="loginEmail" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label>Password
+          <span class="pw">
+            <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Your password" required>
+            <button type="button" class="pw-toggle" data-target="loginPassword">Show</button>
+          </span>
+        </label>
+        <button class="btn primary" type="submit">Log in</button>
+        <button class="auth-link" id="toReset" type="button">Forgot password?</button>
+      </form>
+
+      <form id="signupForm" class="auth-form" novalidate hidden>
+        <label>Full name
+          <input type="text" id="signupName" autocomplete="name" placeholder="Your name" maxlength="60" required>
+        </label>
+        <label>Email
+          <input type="email" id="signupEmail" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label>Password
+          <span class="pw">
+            <input type="password" id="signupPassword" autocomplete="new-password" placeholder="At least 8 characters" required>
+            <button type="button" class="pw-toggle" data-target="signupPassword">Show</button>
+          </span>
+        </label>
+        <label>Confirm password
+          <input type="password" id="signupConfirm" autocomplete="new-password" placeholder="Repeat password" required>
+        </label>
+        <button class="btn primary" type="submit">Create account</button>
+      </form>
+
+      <form id="resetForm" class="auth-form" novalidate hidden>
+        <h2>Reset your password</h2>
+        <p class="hint">No email can be sent because there is no server. Use the recovery code you were shown when you signed up.</p>
+        <label>Email
+          <input type="email" id="resetEmail" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label>Recovery code
+          <input type="text" id="resetCode" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24" required>
+        </label>
+        <label>New password
+          <span class="pw">
+            <input type="password" id="resetPassword" autocomplete="new-password" placeholder="At least 8 characters" required>
+            <button type="button" class="pw-toggle" data-target="resetPassword">Show</button>
+          </span>
+        </label>
+        <label>Confirm new password
+          <input type="password" id="resetConfirm" autocomplete="new-password" placeholder="Repeat password" required>
+        </label>
+        <button class="btn primary" type="submit">Reset password</button>
+        <button class="auth-link" id="backToLogin" type="button">Back to log in</button>
+      </form>
+
+      <div id="recoveryPanel" class="auth-form" hidden>
+        <h2 id="recoveryTitle">Save your recovery code</h2>
+        <p class="hint" id="recoveryText">If you forget your password, this code is the only way to reset it. It is shown once. Write it down or store it in a password manager.</p>
+        <div class="recovery-box">
+          <code id="recoveryCode"></code>
+          <button class="chip" id="copyCode" type="button">Copy</button>
+        </div>
+        <label class="check-line">
+          <input type="checkbox" id="savedCheck">
+          <span>I have saved my recovery code</span>
+        </label>
+        <button class="btn primary" id="continueBtn" type="button" disabled>Continue to dashboard</button>
+      </div>
+
+      <p class="auth-note">Accounts and health data are stored only in this browser on this device. There is no server.</p>
+    </section>
+  </div>
+  <script src="crypto-util.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
